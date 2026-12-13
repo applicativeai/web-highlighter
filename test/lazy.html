@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Lazy page</title></head>
+<body>
+  <p id="intro">This text is here from the start.</p>
+  <div id="later"></div>
+  <script>
+    setTimeout(() => {
+      document.getElementById('later').innerHTML = '<p id="late">This paragraph arrives two seconds late, like a slow article.</p>';
+    }, 2000);
+  </script>
+</body></html>

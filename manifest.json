@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Web Highlighter",
+  "version": "1.0.0",
+  "description": "Highlight text on any web page, add notes, and keep everything stored locally.",
+  "permissions": ["storage", "unlimitedStorage", "sidePanel", "contextMenus", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*", "file:///*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*", "file:///*"],
+      "js": ["lifecycle.js", "storage.js", "shared.js", "anchor.js", "notes.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "side_panel": { "default_path": "sidepanel.html" },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "action": {
+    "default_title": "Open all highlights",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png" }
+  },
+  "commands": {
+    "open-side-panel": {
+      "suggested_key": { "default": "Alt+Shift+H" },
+      "description": "Show this page's highlights in the side panel"
+    }
+  }
+}

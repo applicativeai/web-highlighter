@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Harness: content script with a chrome.* shim</title>
+  <style>body { max-width: 640px; margin: 40px auto; font: 17px/1.6 Georgia, serif; } button { background: red; }</style>
+</head>
+<body>
+  <h1>Shim harness</h1>
+  <p id="p1">Select any text here and pick a color. The quick brown fox jumps over the <b>lazy dog</b>, and the highlight should come back after a reload.</p>
+  <p id="p2">Storage is localStorage in this harness. <button onclick="localStorage.clear(); location.reload()">Clear all</button></p>
+  <script src="shim.js"></script>
+  <script src="../lifecycle.js"></script>
+  <script src="../storage.js"></script>
+  <script src="../shared.js"></script>
+  <script src="../anchor.js"></script>
+  <script src="../notes.js"></script>
+  <script src="../content.js"></script>
+</body>
+</html>

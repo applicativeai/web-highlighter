@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Test article: how highlights survive</title>
+  <style>
+    /* Hostile page styles: the toolbar must still look right. */
+    * { font-family: Georgia, serif !important; }
+    button { background: red !important; width: 300px; }
+    mark, span { color: green; }
+    body { max-width: 640px; margin: 40px auto; line-height: 1.6; }
+    .tall { height: 1600px; }
+  </style>
+</head>
+<body>
+  <h1 id="top">How highlights survive</h1>
+  <p id="p1">The quick brown fox jumps over the lazy dog. This sentence has <b>bold words</b> and <i>italic words</i> inside it.</p>
+  <p id="p2">Repeat this phrase. Some filler text goes here. Repeat this phrase. And then the paragraph ends.</p>
+  <ul id="list"><li>First item in a list</li><li>Second item in a list</li></ul>
+  <table id="t"><tr><td>Cell one text</td><td>Cell two text</td></tr></table>
+  <p>Type here: <input id="inp" value="not highlightable"></p>
+  <div class="tall"></div>
+  <h2 id="section">Far down the page</h2>
+  <p id="p3">This paragraph sits far down the page so scrolling to it can be tested.</p>
+  <p><a href="https://example.com/" id="link">A link with words inside</a> after the link.</p>
+</body>
+</html>

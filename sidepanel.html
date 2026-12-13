@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>This page's highlights</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { padding: 0 14px 40px; }
+    header { position: sticky; top: 0; background: var(--bg); padding: 12px 0 10px; border-bottom: 1px solid var(--line); z-index: 1; }
+    header .row { display: flex; align-items: center; gap: 8px; }
+    header h1 { font-size: 14px; margin: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    #sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+    #all { padding: 4px 10px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row"><h1 id="title">This page</h1><button id="all" title="Open the dashboard with every highlight">All highlights</button></div>
+    <div id="sub"></div>
+  </header>
+  <main id="list"></main>
+  <script src="storage.js"></script>
+  <script src="shared.js"></script>
+  <script src="items.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

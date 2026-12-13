@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Test page: article with sidenotes</title>
+  <style>
+    /* Same structure as a real blog with sidenotes: the article is narrow and centered, notes sit
+       in the right margin on wide windows, and the footnote list shows instead on narrow ones. */
+    body { margin: 0; font: 17px/1.6 Georgia, serif; }
+    article { position: relative; max-width: 720px; margin: 0 auto; padding: 24px 0 60px; }
+    .sidenote { position: absolute; width: 240px; left: calc(100% + 32px); font-size: 14px; }
+    .sidenote[hidden] { display: none; }
+    @media (min-width: 1150px) { article.has-sidenotes p.fn { display: none; } }
+    .gap { height: 700px; }
+  </style>
+</head>
+<body>
+  <article class="prose">
+    <h1>Sidenote article</h1>
+    <p id="b1">Agents already beat most engineers at writing queries, and the leaders see that data work only gets more valuable.<sup><a href="#note-1">1</a></sup> This is a body paragraph with enough text to hold a highlight.</p>
+    <div class="gap"></div>
+    <p id="b2">Another body paragraph far down, which also holds a note of its own for the test of cards beside sidenotes.</p>
+    <p class="fn" id="fn1"><span id="note-1">1.</span> Footnote text says that the report gross margin grew by seventy two percent over the period.</p>
+  </article>
+  <script>
+    const article = document.querySelector('article');
+    const refs = article.querySelectorAll('sup a[href^="#note-"]');
+    const side = [];
+    for (const ref of refs) {
+      const src = document.getElementById(ref.getAttribute('href').slice(1)).closest('p');
+      const aside = document.createElement('aside');
+      aside.className = 'sidenote';
+      aside.innerHTML = src.innerHTML;
+      article.appendChild(aside);
+      side.push({ ref, aside });
+    }
+    const wide = matchMedia('(min-width: 1150px)');
+    function layout() {
+      article.classList.toggle('has-sidenotes', wide.matches);
+      for (const { ref, aside } of side) {
+        aside.hidden = !wide.matches;
+        if (wide.matches) aside.style.top = (ref.getBoundingClientRect().top + scrollY - article.getBoundingClientRect().top - scrollY) + 'px';
+      }
+    }
+    addEventListener('resize', layout);
+    layout();
+  </script>
+</body>
+</html>

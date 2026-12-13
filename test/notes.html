@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Test page for the notes column</title>
+  <style>
+    /* Hostile styles again: the column must not be affected. */
+    * { font-family: Georgia, serif !important; }
+    button, textarea { background: red !important; }
+    body { max-width: 560px; margin: 40px auto; line-height: 1.6; }
+    .gap { height: 420px; }
+  </style>
+</head>
+<body>
+  <h1>Notes column test</h1>
+  <p id="a">Alpha paragraph with a sentence that gets its own note near the top.</p>
+  <div class="gap"></div>
+  <p id="near">Two close ideas sit here: first idea and second idea in one line of text.</p>
+  <div class="gap"></div>
+  <p id="far">A far away paragraph that is only reached by scrolling down the page.</p>
+  <div class="gap"></div>
+</body>
+</html>
